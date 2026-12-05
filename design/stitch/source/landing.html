@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Constellation — Ce que la nuit garde</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-sky': '#04060F',
+        'ivory-starlight': '#F5F0E1',
+        'constellation-blue': '#8FB4FF',
+        'primary': '#8FB4FF',
+        'on-primary': '#001A41',
+        'secondary': '#A9AAB8',
+        'on-secondary': '#04060F',
+        'surface': '#04060F',
+        'on-surface': '#F5F0E1',
+        'surface-container': '#0B1021',
+        'on-surface-container': '#F5F0E1',
+        'surface-container-low': '#070A16',
+        'on-surface-container-low': '#E0E1F0',
+        'on-surface-muted': '#8E909D',
+        'outline': '#F5F0E1',
+        'outline-subtle': '#2D303B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '56px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '78px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'display-md': ['52px', { lineHeight: '60px', letterSpacing: '1.5px', fontWeight: '300' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0.75px', fontWeight: '300' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '300' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.8px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '2.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '300ms',
+        'surface-enter': '800ms',
+        'star-twinkle': '4200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'star-twinkle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'star-twinkle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-night-sky text-ivory-starlight antialiased selection:bg-constellation-blue/20 selection:text-ivory-starlight">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-night-sky flex flex-col justify-between p-gutter-lg md:p-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ~300 tiny twinkling stars canvas -->
+    <canvas id="starfield" class="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+
+    <!-- One faint distant constellation in the upper-right sky -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g opacity="0.42">
+        <polyline points="1020,148 1094,186 1168,162 1226,228 1192,306 1114,274 1094,186" fill="none" stroke="#8FB4FF" stroke-width="0.75" stroke-opacity="0.55"></polyline>
+        <circle cx="1020" cy="148" r="1.4" fill="#F5F0E1"></circle>
+        <circle cx="1094" cy="186" r="1.8" fill="#F5F0E1"></circle>
+        <circle cx="1168" cy="162" r="1.2" fill="#8FB4FF"></circle>
+        <circle cx="1226" cy="228" r="1.5" fill="#F5F0E1"></circle>
+        <circle cx="1192" cy="306" r="1.2" fill="#F5F0E1"></circle>
+        <circle cx="1114" cy="274" r="1.3" fill="#8FB4FF"></circle>
+      </g>
+    </svg>
+
+    <!-- Very subtle film grain -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.035] mix-blend-screen" aria-hidden="true">
+      <filter id="film-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#film-grain)"></rect>
+    </svg>
+
+    <!-- Top-left small wordmark -->
+    <header class="relative z-10 flex items-center justify-between">
+      <span data-design-text-token="body-lg" class="font-body text-body-lg text-ivory-starlight/85 tracking-wide">La Constellation</span>
+    </header>
+
+    <!-- Centered poetic hero -->
+    <main class="relative z-10 flex flex-col items-center justify-center text-center max-w-3xl mx-auto my-auto py-section gap-gutter-lg">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">UNE TRAVERSÉE EN 25 ÉTOILES</span>
+
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-ivory-starlight text-balance">
+        Ce que la nuit<br>garde
+      </h1>
+
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-secondary max-w-xl text-pretty">
+        Vingt-cinq fragments de silence reliés par la lumière d&#39;une même constellation.
+      </p>
+
+      <div class="pt-gutter-md">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center border border-outline/60 bg-transparent px-12 py-4 rounded-sm text-ivory-starlight hover:border-outline hover:bg-ivory-starlight/5 focus-visible:outline focus-visible:outline-1 focus-visible:outline-constellation-blue focus-visible:outline-offset-4 active:bg-ivory-starlight/10 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Entrer</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Discreet scroll hint at the bottom -->
+    <footer class="relative z-10 flex flex-col items-center justify-end gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">DÉFILER</span>
+      <span class="block w-px h-6 bg-ivory-starlight/25" aria-hidden="true"></span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('starfield');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const stars = [];
+      const STAR_COUNT = 300;
+
+      let seed = 4207;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
+          x: rand(),
+          y: rand(),
+          r: 0.35 + rand() * 1.05,
+          baseAlpha: 0.15 + rand() * 0.65,
+          phase: rand() * Math.PI * 2,
+          speed: 0.4 + rand() * 1.1,
+          isBlue: rand() > 0.82
+        });
+      }
+
+      function resize() {
+        const w = canvas.clientWidth || window.innerWidth;
+        const h = canvas.clientHeight || window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function draw(time) {
+        const w = canvas.clientWidth || window.innerWidth;
+        const h = canvas.clientHeight || window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const t = (time || 0) * 0.001;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = prefersReduced ? 1 : 0.65 + 0.35 * Math.sin(t * s.speed + s.phase);
+          const alpha = s.baseAlpha * twinkle;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.isBlue
+            ? 'rgba(143, 180, 255, ' + alpha.toFixed(3) + ')'
+            : 'rgba(245, 240, 225, ' + alpha.toFixed(3) + ')';
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', function () {
+        resize();
+        if (prefersReduced) draw(0);
+      });
+      if (prefersReduced) {
+        draw(0);
+      } else {
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+
+
+</body></html>

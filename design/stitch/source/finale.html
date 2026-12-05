@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Constellation — Finale</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-sky': '#04060F',
+        'ivory-starlight': '#F5F0E1',
+        'constellation-blue': '#8FB4FF',
+        'primary': '#8FB4FF',
+        'on-primary': '#001A41',
+        'secondary': '#A9AAB8',
+        'on-secondary': '#04060F',
+        'surface': '#04060F',
+        'on-surface': '#F5F0E1',
+        'surface-container': '#0B1021',
+        'on-surface-container': '#F5F0E1',
+        'surface-container-low': '#070A16',
+        'on-surface-container-low': '#E0E1F0',
+        'on-surface-muted': '#8E909D',
+        'outline': '#F5F0E1',
+        'outline-subtle': '#2D303B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '56px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '78px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'display-md': ['52px', { lineHeight: '60px', letterSpacing: '1.5px', fontWeight: '300' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0.75px', fontWeight: '300' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '300' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.8px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '2.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '300ms',
+        'surface-enter': '800ms',
+        'star-twinkle': '4200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'star-twinkle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'star-twinkle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-night-sky text-ivory-starlight antialiased selection:bg-constellation-blue/20 selection:text-ivory-starlight">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-night-sky flex flex-col justify-between p-gutter-lg md:p-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Near-total darkness with a single intense white point at the centre and a faint concentric halo -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="finale-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"></stop>
+          <stop offset="8%" stop-color="#F5F0E1" stop-opacity="0.28"></stop>
+          <stop offset="28%" stop-color="#8FB4FF" stop-opacity="0.08"></stop>
+          <stop offset="100%" stop-color="#04060F" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+
+      <!-- Faint concentric rings around the center point -->
+      <circle cx="720" cy="410" r="148" fill="none" stroke="#8FB4FF" stroke-width="0.6" stroke-opacity="0.1"></circle>
+      <circle cx="720" cy="410" r="88" fill="none" stroke="#F5F0E1" stroke-width="0.6" stroke-opacity="0.14"></circle>
+
+      <!-- Soft halo and single intense white point -->
+      <circle cx="720" cy="410" r="96" fill="url(#finale-halo)"></circle>
+      <circle cx="720" cy="410" r="2.2" fill="#FFFFFF"></circle>
+    </svg>
+
+    <!-- Very subtle film grain -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.03] mix-blend-screen" aria-hidden="true">
+      <filter id="film-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#film-grain)"></rect>
+    </svg>
+
+    <!-- Empty top breathing space -->
+    <div class="h-gutter-xl" aria-hidden="true"></div>
+
+    <!-- Centered refined serif finale message -->
+    <main class="relative z-10 flex flex-col items-center justify-center text-center my-auto pt-section">
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md tracking-widest text-ivory-starlight text-balance">
+        Tu n&#39;as jamais été perdu.
+      </h1>
+    </main>
+
+    <!-- Tiny discreet controls bottom-right: "son" and "rejouer" -->
+    <footer class="relative z-10 flex items-center justify-end gap-gutter-xl">
+      <!-- COMPONENT: button-tertiary -->
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center bg-transparent px-gutter-xs py-gutter-xs text-on-surface-muted hover:text-ivory-starlight focus-visible:outline focus-visible:outline-1 focus-visible:outline-constellation-blue focus-visible:outline-offset-4 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm lowercase">son</span>
+      </button>
+
+      <!-- COMPONENT: button-tertiary -->
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center bg-transparent px-gutter-xs py-gutter-xs text-on-surface-muted hover:text-ivory-starlight focus-visible:outline focus-visible:outline-1 focus-visible:outline-constellation-blue focus-visible:outline-offset-4 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm lowercase">rejouer</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,84 @@
+/**
+ * Design tokens — export Stitch (design/DESIGN.md).
+ * Une seule source pour les couleurs, la typographie, les espacements,
+ * les rayons et le mouvement. Les composants consomment ces variables.
+ */
+
+:root {
+  /* Couleurs */
+  --color-night-sky: #04060f;
+  --color-ivory: #f5f0e1;
+  --color-constellation-blue: #8fb4ff;
+  --color-secondary: #a9aab8;
+  --color-surface-container: #0b1021;
+  --color-surface-container-low: #070a16;
+  --color-on-surface-low: #e0e1f0;
+  --color-muted: #8e909d;
+  --color-outline-subtle: #2d303b;
+
+  /* Typographie */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-label: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display-lg: 72px;
+  --text-display-lg-line: 78px;
+  --text-display-lg-tracking: -0.5px;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile-line: 38px;
+  --text-display-lg-mobile-tracking: -0.25px;
+
+  --text-display-md: 52px;
+  --text-display-md-line: 60px;
+  --text-display-md-tracking: 1.5px;
+
+  --text-display-md-mobile: 30px;
+  --text-display-md-mobile-line: 38px;
+  --text-display-md-mobile-tracking: 0.75px;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg-line: 50px;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile-line: 34px;
+
+  --text-body-lg: 20px;
+  --text-body-lg-line: 30px;
+
+  --text-body-md: 15px;
+  --text-body-md-line: 24px;
+
+  --text-label-lg: 12px;
+  --text-label-lg-line: 16px;
+  --text-label-lg-tracking: 2.8px;
+
+  --text-label-sm: 10px;
+  --text-label-sm-line: 14px;
+  --text-label-sm-tracking: 2.4px;
+
+  /* Espacements */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 64px;
+  --space-page: 56px;
+
+  /* Rayons */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Mouvement */
+  --duration-state: 300ms;
+  --duration-surface: 800ms;
+  --duration-twinkle: 4200ms;
+  --ease-state: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Texture */
+  --grain-opacity: 0.03;
+}

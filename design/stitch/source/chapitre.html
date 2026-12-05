@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Constellation — Chapitre 07</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'night-sky': '#04060F',
+        'ivory-starlight': '#F5F0E1',
+        'constellation-blue': '#8FB4FF',
+        'primary': '#8FB4FF',
+        'on-primary': '#001A41',
+        'secondary': '#A9AAB8',
+        'on-secondary': '#04060F',
+        'surface': '#04060F',
+        'on-surface': '#F5F0E1',
+        'surface-container': '#0B1021',
+        'on-surface-container': '#F5F0E1',
+        'surface-container-low': '#070A16',
+        'on-surface-container-low': '#E0E1F0',
+        'on-surface-muted': '#8E909D',
+        'outline': '#F5F0E1',
+        'outline-subtle': '#2D303B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '56px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Cormorant Garamond"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '78px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'display-md': ['52px', { lineHeight: '60px', letterSpacing: '1.5px', fontWeight: '300' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0.75px', fontWeight: '300' }],
+        'headline-lg': ['40px', { lineHeight: '50px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-lg': ['20px', { lineHeight: '30px', letterSpacing: '0.25px', fontWeight: '300' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '300' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2.8px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '2.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '300ms',
+        'surface-enter': '800ms',
+        'star-twinkle': '4200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'star-twinkle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'star-twinkle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-night-sky text-ivory-starlight antialiased selection:bg-constellation-blue/20 selection:text-ivory-starlight">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-night-sky flex flex-col justify-between p-gutter-lg md:p-page-margin" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Almost empty dark sky: one bright star with soft halo connected by pale-blue line to a previous faint star -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="bright-star-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F5F0E1" stop-opacity="0.95"></stop>
+          <stop offset="12%" stop-color="#F5F0E1" stop-opacity="0.35"></stop>
+          <stop offset="38%" stop-color="#8FB4FF" stop-opacity="0.12"></stop>
+          <stop offset="100%" stop-color="#04060F" stop-opacity="0"></stop>
+        </radialGradient>
+        <radialGradient id="faint-star-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F5F0E1" stop-opacity="0.45"></stop>
+          <stop offset="100%" stop-color="#04060F" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+
+      <!-- Sparse dust stars in the vast sky -->
+      <g opacity="0.28">
+        <circle cx="164" cy="112" r="0.8" fill="#F5F0E1"></circle>
+        <circle cx="482" cy="74" r="0.7" fill="#8FB4FF"></circle>
+        <circle cx="894" cy="146" r="0.9" fill="#F5F0E1"></circle>
+        <circle cx="1290" cy="196" r="0.8" fill="#F5F0E1"></circle>
+        <circle cx="116" cy="692" r="0.7" fill="#8FB4FF"></circle>
+        <circle cx="718" cy="788" r="0.8" fill="#F5F0E1"></circle>
+        <circle cx="1248" cy="762" r="0.7" fill="#F5F0E1"></circle>
+      </g>
+
+      <!-- Thin pale-blue constellation line connecting previous faint star to current bright star -->
+      <line x1="312" y1="246" x2="584" y2="188" stroke="#8FB4FF" stroke-width="0.9" stroke-opacity="0.45"></line>
+
+      <!-- Previous faint star -->
+      <circle cx="312" cy="246" r="14" fill="url(#faint-star-halo)"></circle>
+      <circle cx="312" cy="246" r="1.5" fill="#F5F0E1" fill-opacity="0.45"></circle>
+
+      <!-- Current bright star with soft halo -->
+      <circle cx="584" cy="188" r="68" fill="url(#bright-star-halo)"></circle>
+      <circle cx="584" cy="188" r="2.6" fill="#F5F0E1"></circle>
+    </svg>
+
+    <!-- Very subtle film grain -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.035] mix-blend-screen" aria-hidden="true">
+      <filter id="film-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#film-grain)"></rect>
+    </svg>
+
+    <!-- Barely visible vertical progress line on the right edge (7 / 25 = 28%) -->
+    <aside class="pointer-events-none absolute right-gutter-lg md:right-page-margin top-1/2 -translate-y-1/2 z-10 flex flex-col items-center" aria-label="Progression 7 sur 25">
+      <div class="relative w-px h-40 bg-ivory-starlight/10">
+        <div class="absolute top-0 left-0 w-px h-[28%] bg-constellation-blue/50"></div>
+      </div>
+    </aside>
+
+    <!-- Empty top breathing space -->
+    <div class="h-gutter-xl" aria-hidden="true"></div>
+
+    <!-- Main asymmetric poetic composition -->
+    <main class="relative z-10 w-full max-w-6xl mx-auto my-auto grid grid-cols-1 md:grid-cols-12 items-center gap-gutter-xl md:gap-section">
+      <!-- Left: large serif poetic sentence -->
+      <div class="md:col-span-6 md:col-start-1">
+        <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-ivory-starlight text-balance">
+          Il y a des nuits qui savent ton nom.
+        </h1>
+      </div>
+
+      <!-- Right: small 4:5 photograph with rounded corners, subtle ivory hairline border, slightly faded -->
+      <div class="md:col-span-4 md:col-start-8 flex md:justify-end">
+        <figure class="w-64 md:w-72 overflow-hidden rounded-md border border-outline/20 bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhFHga-xoLSbbvY6eya-SlQB5fYF_vKQjO0D28HjcXY_Kle3AWSbJDN4JipqoazvMTRNG1WyqNEpHhhLW8fRJ_EltV1xkNa--pDh182bKIXeJXI9WL0yz2teKOWEPioKh9rK5ggnMMRf4UL39QS87o_LANirDToYlyD4qWfZlFSasvAP2WabtB4XyKRXRoZLevYUFZUyiVyVMfz-ITjG6iu96vSp_wfSxKlV40Hds1SJuHs9xNjQJcH4JfWKkX" alt="Horizon nocturne calme sous un ciel étoilé" class="w-full aspect-[4/5] object-cover opacity-80">
+        </figure>
+      </div>
+    </main>
+
+    <!-- Bottom-left chapter counter and act label -->
+    <footer class="relative z-10 flex items-center gap-gutter-lg">
+      <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted tabular-nums">07 / 25</span>
+      <span class="block w-4 h-px bg-ivory-starlight/20" aria-hidden="true"></span>
+      <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">ACTE II</span>
+    </footer>
+
+  </div>
+
+
+
+</body></html>
